@@ -1,0 +1,113 @@
+/* Evitar barras de desplazamiento */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+/* Fondo */
+body {
+    background-image: url("imagenes/fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Título */
+.titulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 55px;
+    text-align: center;
+    color: #ffffff;
+    margin-top: 20px;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #b200ff, 0 0 30px #8000ff;
+    animation: latido 1.3s infinite ease-in-out;
+}
+
+@keyframes latido {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.07); }
+    40%  { transform: scale(0.98); }
+    60%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* Contenedor botón + sapo */
+.contenedor-boton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Imagen sapo */
+.img-sapo {
+    width: 160px;
+    height: auto;
+    animation: latido 1.6s infinite ease-in-out;
+}
+
+/* Botón */
+button {
+    background-color: #ff4f7b;
+    color: white;
+    border: none;
+    padding: 25px 60px;
+    font-size: 35px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* Corazones de explosión */
+.corazon {
+    position: absolute;
+    font-size: 40px;
+    animation: volar 2s linear forwards;
+}
+
+@keyframes volar {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-200px) scale(1.8); opacity: 0; }
+}
+
+/* Imágenes inferiores */
+.contenedor-inferior {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.img-abajo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+    animation: latido 2s infinite ease-in-out;
+}
+
+/* Corazones decorativos (columna) */
+.corazones-borde {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.izquierda { left: 10px; }
+.derecha { right: 10px; }
